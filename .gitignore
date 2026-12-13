@@ -4,3 +4,8 @@ build/
 *.iml
 out/
 .kotlin/
+data/
+.env
+frontend/node_modules/
+frontend/dist/
+frontend/.angular/

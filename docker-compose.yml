@@ -1,0 +1,64 @@
+# CAR-HMS : docker compose up --build, puis http://localhost:4200 (application) et http://localhost:8025 (courriels).
+services:
+  db:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: carhms
+      POSTGRES_USER: carhms
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-carhms-mot-de-passe}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U carhms -d carhms"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [data]
+    # Aucun port publié : la base n'est joignable que par le backend.
+
+  mail:
+    image: axllent/mailpit:latest
+    restart: unless-stopped
+    ports:
+      - "8025:8025"   # interface Web des courriels envoyés
+    networks: [data]
+
+  backend:
+    build: .
+    image: car-hms-backend:latest
+    restart: unless-stopped
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/carhms
+      DB_USER: carhms
+      DB_PASSWORD: ${DB_PASSWORD:-carhms-mot-de-passe}
+      MAIL_HOST: mail
+      MAIL_PORT: "1025"
+      WEATHER_URL: ${WEATHER_URL:-https://api.open-meteo.com}
+      CARHMS_DATA_KEY: ${CARHMS_DATA_KEY:-cle-de-demonstration-a-remplacer}
+      CARHMS_DEMO: ${CARHMS_DEMO:-true}
+    depends_on:
+      db:
+        condition: service_healthy
+      mail:
+        condition: service_started
+    ports:
+      - "8080:8080"
+    networks: [data, web]
+
+  frontend:
+    build: ./frontend
+    image: car-hms-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+    networks: [web]
+
+networks:
+  data:
+  web:
+
+volumes:
+  db-data:
