@@ -58,7 +58,7 @@ await shot('organisateur-connecte');
 
 // Créer une randonnée
 await page.goto(`${BASE}/randonnees/nouvelle`);
-await page.waitForSelector('#trail option:nth-child(2)');
+await page.waitForSelector('#trail option[value="CCN-CV-53"]', { state: 'attached' });
 await page.fill('#title', 'Randonnée créée par le parcours UI');
 await page.selectOption('#trail', 'CCN-CV-53');
 await page.fill('#description', 'Boucle du trottoir de bois de la Mer-Bleue.');
@@ -101,7 +101,7 @@ await page.goto(`${BASE}/admin/randonneurs`);
 await page.waitForSelector('text=randonneur@cairn-club.ca');
 await shot('admin-randonneurs');
 await page.goto(`${BASE}/admin/rapport`);
-await page.waitForSelector('#trail option');
+await page.waitForSelector('#trail option[value="CCN-CV-53"]', { state: 'attached' });
 await page.selectOption('#trail', 'CCN-CV-53');
 await page.click('button[type=submit]');
 await page.waitForSelector('text=participants');

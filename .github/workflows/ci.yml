@@ -40,6 +40,8 @@ jobs:
   end-to-end:
     name: Docker Compose et test de bout en bout
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     timeout-minutes: 25
     needs: [backend, frontend]
     steps:
@@ -58,12 +60,22 @@ jobs:
           npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1 > /dev/null
           npx playwright install --with-deps chromium > /dev/null
           node ui-tour.mjs
-      - name: Captures d'écran
+      - name: Captures d'écran (artefact)
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: ui-screenshots
           path: /tmp/ui/ui-screenshots
+      - name: Captures d'écran (branche captures-ui)
+        if: always() && github.ref == 'refs/heads/main'
+        run: |
+          [ -d /tmp/ui/ui-screenshots ] || exit 0
+          cd /tmp/ui/ui-screenshots
+          git init -q -b captures-ui
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Captures de l'interface (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" captures-ui
       - name: Journaux du backend
         if: always()
         run: docker compose logs backend | tail -200
