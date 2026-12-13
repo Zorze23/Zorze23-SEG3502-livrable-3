@@ -1,0 +1,71 @@
+---
+config:
+  look: handDrawn
+  theme: base
+  themeVariables:
+    fontFamily: "Georgia, 'DejaVu Serif', serif"
+    fontSize: "16px"
+    background: "#FBF7EE"
+    primaryColor: "#F3E9D8"
+    primaryBorderColor: "#7A5230"
+    primaryTextColor: "#2B2622"
+    secondaryColor: "#E4EEDC"
+    tertiaryColor: "#D9EAF2"
+    lineColor: "#5B4636"
+    clusterBkg: "#FBF7EE"
+    clusterBorder: "#2F5D3A"
+    titleColor: "#2F5D3A"
+    edgeLabelBackground: "#FBF7EE"
+  flowchart:
+    curve: basis
+    padding: 14
+---
+flowchart LR
+  subgraph INFRA["infrastructure · Spring Boot (adaptateurs)"]
+    direction TB
+    web["web<br/>contrôleurs REST<br/>ApiExceptionHandler"]
+    sched["scheduling<br/>HikeScheduler (@Scheduled)"]
+    cfg["config<br/>ApplicationConfig : injection<br/>AdjustableClock"]
+    sec["security<br/>SecurityConfig · session<br/>BCryptPasswordHasher<br/>SpringSecuritySession"]
+    svc["services<br/>OpenMeteoWeatherService<br/>SmtpEmailService<br/>SpringDomainEventEmitter"]
+    pers["persistence<br/>entités et dépôts JPA<br/>adaptateurs · fabriques<br/>chiffrement AES-GCM"]
+  end
+  subgraph APP["application · Kotlin pur"]
+    direction TB
+    uc["usecases<br/>interfaces des commandes<br/>et leurs réalisations"]
+    dtos["dtos<br/>queries · results"]
+    aports["ports de services<br/>Session · PasswordHasher<br/>EmailService · WeatherService"]
+  end
+  subgraph DOM["domain · Kotlin pur"]
+    direction TB
+    mods["hiking · registration · hikers<br/>identity · trails · reporting<br/>agrégats · façades · événements"]
+    dports["ports du domaine<br/>dépôts · fabriques<br/>DomainEventEmitter"]
+  end
+  web -- appelle --> uc
+  sched -- appelle --> uc
+  cfg -. injecte .-> uc
+  uc --> dtos
+  uc --> aports
+  uc --> mods
+  mods --> dports
+  sec -. réalise .-> aports
+  svc -. réalise .-> aports
+  pers -. réalise .-> dports
+  svc -. réalise .-> dports
+  class web,sched,cfg,sec,svc,pers infra
+  class uc,dtos,aports app
+  class mods,dports dom
+  style INFRA fill:#EEF5F9,stroke:#2E6F8E,stroke-width:2px
+  style APP fill:#F1F6EC,stroke:#2F5D3A,stroke-width:2px
+  style DOM fill:#FCF0E4,stroke:#C8642B,stroke-width:2px
+
+  classDef infra fill:#D9EAF2,stroke:#2E6F8E,stroke-width:2px,color:#1D3C4A
+  classDef app fill:#E4EEDC,stroke:#2F5D3A,stroke-width:2px,color:#1F3A26
+  classDef dom fill:#F8E3CF,stroke:#C8642B,stroke-width:2px,color:#5A2C12
+  classDef ext fill:#FBF7EE,stroke:#7A5230,stroke-width:2px,stroke-dasharray:6 4,color:#4A3523
+  classDef screen fill:#FFFDF7,stroke:#5B4636,stroke-width:1.5px,color:#2B2622
+  classDef bar fill:#2F5D3A,stroke:#2F5D3A,color:#FBF7EE
+  classDef ok fill:#E4EEDC,stroke:#2F5D3A,color:#1F3A26
+  classDef err fill:#F6D6CF,stroke:#A23B2A,color:#6B1E12
+  classDef btn fill:#C8642B,stroke:#8A3F14,color:#FFFFFF
+  classDef note fill:#FFF4C9,stroke:#B08A1E,color:#5A4508

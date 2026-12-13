@@ -1,0 +1,42 @@
+name: Diagrammes Mermaid
+
+on:
+  push:
+    paths:
+      - "docs/diagrams/**"
+      - ".github/workflows/diagrammes.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: Rendu des diagrammes (mermaid-cli)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Rendu PNG
+        run: |
+          npm install -g @mermaid-js/mermaid-cli@11 > /dev/null
+          echo '{"args":["--no-sandbox"]}' > /tmp/puppeteer.json
+          mkdir -p /tmp/rendus
+          for f in docs/diagrams/*.mmd; do
+            n=$(basename "$f" .mmd)
+            echo "== $n"
+            mmdc -p /tmp/puppeteer.json -i "$f" -o "/tmp/rendus/$n.png" -s 3 -w 1600 -b "#FBF7EE"
+          done
+          ls -la /tmp/rendus
+      - name: Publier sur la branche diagrammes-rendus
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd /tmp/rendus
+          git init -q -b diagrammes-rendus
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Rendu des diagrammes (${GITHUB_SHA::7})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" diagrammes-rendus

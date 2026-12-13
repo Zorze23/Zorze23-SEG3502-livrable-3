@@ -1,0 +1,54 @@
+---
+config:
+  look: handDrawn
+  theme: base
+  themeVariables:
+    fontFamily: "Georgia, 'DejaVu Serif', serif"
+    fontSize: "16px"
+    background: "#FBF7EE"
+    primaryColor: "#F3E9D8"
+    primaryBorderColor: "#7A5230"
+    primaryTextColor: "#2B2622"
+    secondaryColor: "#E4EEDC"
+    tertiaryColor: "#D9EAF2"
+    lineColor: "#5B4636"
+    clusterBkg: "#FBF7EE"
+    clusterBorder: "#2F5D3A"
+    titleColor: "#2F5D3A"
+    edgeLabelBackground: "#FBF7EE"
+  flowchart:
+    curve: basis
+    padding: 14
+---
+flowchart LR
+  subgraph S1["① Membre connecté"]
+    direction TB
+    a1["barre : … · [ Se déconnecter ]"]:::bar
+    a2["n'importe quelle page"]:::screen
+    a1 --- a2
+  end
+  subgraph S2["② Page de connexion"]
+    direction TB
+    b1["« Vous êtes déconnecté. »"]:::ok
+    b2["Courriel ▢ · Mot de passe ▢"]:::screen
+    b1 --- b2
+  end
+  subgraph S3["③ Visiteur"]
+    direction TB
+    c1["barre : Randonnées · [ Se connecter ]"]:::bar
+    c2["consultation publique seulement<br/>une page protégée renvoie<br/>à la connexion"]:::screen
+    c1 --- c2
+  end
+  S1 -- "clic « Se déconnecter »<br/>POST /api/auth/logout<br/>session invalidée" --> S2
+  S2 -- "clic « Randonnées »" --> S3
+
+  classDef infra fill:#D9EAF2,stroke:#2E6F8E,stroke-width:2px,color:#1D3C4A
+  classDef app fill:#E4EEDC,stroke:#2F5D3A,stroke-width:2px,color:#1F3A26
+  classDef dom fill:#F8E3CF,stroke:#C8642B,stroke-width:2px,color:#5A2C12
+  classDef ext fill:#FBF7EE,stroke:#7A5230,stroke-width:2px,stroke-dasharray:6 4,color:#4A3523
+  classDef screen fill:#FFFDF7,stroke:#5B4636,stroke-width:1.5px,color:#2B2622
+  classDef bar fill:#2F5D3A,stroke:#2F5D3A,color:#FBF7EE
+  classDef ok fill:#E4EEDC,stroke:#2F5D3A,color:#1F3A26
+  classDef err fill:#F6D6CF,stroke:#A23B2A,color:#6B1E12
+  classDef btn fill:#C8642B,stroke:#8A3F14,color:#FFFFFF
+  classDef note fill:#FFF4C9,stroke:#B08A1E,color:#5A4508
