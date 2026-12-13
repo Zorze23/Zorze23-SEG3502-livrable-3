@@ -1,7 +1,7 @@
 <nav class="navbar navbar-expand-lg navbar-dark bg-success">
-  <div class="container">
+  <div class="container-fluid px-4">
     <a class="navbar-brand fw-bold" routerLink="/">⛰ CAR-HMS · Club Cairn</a>
-    <ul class="navbar-nav me-auto">
+    <ul class="navbar-nav me-auto small flex-wrap">
       <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Randonnées</a></li>
       @if (auth.isHiker()) {
         <li class="nav-item"><a class="nav-link" routerLink="/mes-inscriptions" routerLinkActive="active">Mes inscriptions</a></li>
@@ -21,8 +21,8 @@
     </ul>
     <div class="d-flex align-items-center gap-2">
       @if (auth.isLoggedIn()) {
-        <span class="navbar-text text-white small">{{ auth.user().name }} ({{ auth.user().email }})</span>
-        <button class="btn btn-outline-light btn-sm" type="button" (click)="logout()">Se déconnecter</button>
+        <span class="navbar-text text-white small text-nowrap" [title]="auth.user().email ?? ''">{{ auth.user().name }}</span>
+        <button class="btn btn-outline-light btn-sm text-nowrap" type="button" (click)="logout()">Se déconnecter</button>
       } @else {
         <a class="btn btn-outline-light btn-sm" routerLink="/inscription">Devenir randonneur</a>
         <a class="btn btn-light btn-sm" routerLink="/connexion">Se connecter</a>
