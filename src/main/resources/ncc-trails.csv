@@ -1,0 +1,17 @@
+id;name;sector;trailType;surface;difficulty;season;hikingAllowed;parking;departureName;latitude;longitude
+CCN-PG-02;Sentier du Mont-King;Parc de la Gatineau;Sentier;Terre;MODERATE;SUMMER;true;true;Stationnement du belvédère Champlain (P12);45.4893;-75.8590
+CCN-PG-03;Sentier du Lac-Pink;Parc de la Gatineau;Sentier;Terre et trottoir de bois;MODERATE;SUMMER;true;true;Stationnement du lac Pink (P3);45.4659;-75.8127
+CCN-PG-36;Sentier des Loups;Parc de la Gatineau;Sentier;Terre et roc;DIFFICULT;SUMMER;true;true;Stationnement du lac Mousseau (P11);45.5303;-75.8883
+CCN-PG-01;Sentier de la Chute-de-Luskville;Parc de la Gatineau;Sentier;Roc;VERY_DIFFICULT;SUMMER;true;true;Stationnement de la chute de Luskville (P17);45.5327;-76.0071
+CCN-PG-50;Sentier de la Caverne-Lusk;Parc de la Gatineau;Sentier;Terre;MODERATE;SUMMER;true;true;Stationnement du lac Philippe (P20);45.5982;-75.9973
+CCN-PG-05;Sentier de l'Érablière;Parc de la Gatineau;Sentier;Terre;EASY;ALL_YEAR;true;true;Centre des visiteurs du parc de la Gatineau (Chelsea);45.5022;-75.8231
+CCN-PG-08;Sentier Lauriault;Parc de la Gatineau;Sentier;Terre;MODERATE;SUMMER;true;true;Domaine Mackenzie-King (P6);45.4917;-75.8608
+CCN-PG-09;Sentier des Pionniers;Parc de la Gatineau;Sentier;Poussière de pierre;EASY;ALL_YEAR;true;true;Centre des visiteurs du parc de la Gatineau (Chelsea);45.5025;-75.8226
+CCN-PG-62;Sentier de raquette du Lac-Philippe;Parc de la Gatineau;Sentier de raquette;Neige;DIFFICULT;WINTER;true;true;Stationnement du lac Philippe (P19);45.6038;-76.0012
+CCN-PG-73;Sentier de raquette de la Ligne-d'horizon;Parc de la Gatineau;Sentier de raquette;Neige;MODERATE;WINTER;true;true;Stationnement Gatineau (P7);45.4877;-75.8442
+CCN-PG-15;Piste de ski 1 (promenade de la Gatineau);Parc de la Gatineau;Piste de ski;Neige damée;MODERATE;WINTER;false;true;Stationnement Gamelin (P3);45.4580;-75.7985
+CCN-CV-53;Sentier de la Mer-Bleue (trottoir de bois);Ceinture de verdure;Sentier;Trottoir de bois;EASY;ALL_YEAR;true;true;Stationnement P22 (chemin Ridge);45.3934;-75.5155
+CCN-CV-23;Sentier Jack Pine;Ceinture de verdure;Sentier;Terre;EASY;ALL_YEAR;true;true;Stationnement P9 (chemin Moodie);45.3058;-75.8100
+CCN-CV-44;Sentier Pine Grove;Ceinture de verdure;Sentier;Terre et gravier;EASY;ALL_YEAR;true;true;Stationnement P18 (chemin Hunt Club);45.3630;-75.6106
+CCN-CV-11;Sentier de la baie Shirleys;Ceinture de verdure;Sentier;Terre;MODERATE;ALL_YEAR;true;true;Stationnement P1 (chemin Rifle);45.3672;-75.8935
+CCN-UR-01;Sentier de la capitale (rivière des Outaouais);Terres urbaines;Sentier polyvalent;Asphalte;EASY;ALL_YEAR;true;false;Plaines LeBreton (Ottawa);45.4182;-75.7124
