@@ -52,6 +52,18 @@ jobs:
         env:
           EXPECT_WEATHER_DOWN: "1"
         run: ./scripts/smoke-test.sh
+      - name: Parcours de l'interface (Playwright, Chromium)
+        run: |
+          mkdir -p /tmp/ui && cp scripts/ui-tour.mjs /tmp/ui/ && cd /tmp/ui
+          npm init -y > /dev/null && npm install --no-audit --no-fund playwright@1 > /dev/null
+          npx playwright install --with-deps chromium > /dev/null
+          node ui-tour.mjs
+      - name: Captures d'écran
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-screenshots
+          path: /tmp/ui/ui-screenshots
       - name: Journaux du backend
         if: always()
         run: docker compose logs backend | tail -200
