@@ -1,0 +1,35 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/">⛰ CAR-HMS · Club Cairn</a>
+    <ul class="navbar-nav me-auto">
+      <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Randonnées</a></li>
+      @if (auth.isHiker()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/mes-inscriptions" routerLinkActive="active">Mes inscriptions</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/profil" routerLinkActive="active">Mon profil</a></li>
+      }
+      @if (auth.isOrganizer()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/randonnees/nouvelle" routerLinkActive="active">Créer une randonnée</a></li>
+      }
+      @if (auth.isOrganizer() || auth.isAdmin()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/randonnees/gestion" routerLinkActive="active">Gérer les randonnées</a></li>
+      }
+      @if (auth.isAdmin()) {
+        <li class="nav-item"><a class="nav-link" routerLink="/admin/randonneurs" routerLinkActive="active">Randonneurs</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/admin/rapport" routerLinkActive="active">Rapport</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/admin/outils" routerLinkActive="active">Planificateur</a></li>
+      }
+    </ul>
+    <div class="d-flex align-items-center gap-2">
+      @if (auth.isLoggedIn()) {
+        <span class="navbar-text text-white small">{{ auth.user().name }} ({{ auth.user().email }})</span>
+        <button class="btn btn-outline-light btn-sm" type="button" (click)="logout()">Se déconnecter</button>
+      } @else {
+        <a class="btn btn-outline-light btn-sm" routerLink="/inscription">Devenir randonneur</a>
+        <a class="btn btn-light btn-sm" routerLink="/connexion">Se connecter</a>
+      }
+    </div>
+  </div>
+</nav>
+<main class="container pb-5">
+  <router-outlet />
+</main>
