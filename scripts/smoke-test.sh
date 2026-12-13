@@ -8,8 +8,9 @@ pass() { echo "OK   $1"; }
 fail() { echo "ÉCHEC $1"; exit 1; }
 
 echo "Attente de l'API…"
+# L'API répond dès que Tomcat démarre; les données initiales sont créées juste après.
 for i in $(seq 1 90); do
-  curl -fs "$BASE/api/hikes" > /dev/null && break
+  curl -fs "$BASE/api/hikes" 2>/dev/null | grep -q '"title"' && break
   sleep 2
 done
 curl -fs "$BASE/api/hikes" > /dev/null || fail "API injoignable"
