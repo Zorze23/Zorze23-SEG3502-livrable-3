@@ -18,6 +18,9 @@ class HikersFacade(
     fun hiker(id: HikerId): Hiker =
         hikers.findById(id) ?: throw DomainException("Randonneur inconnu : ${id.value}")
 
+    /** Tous les randonneurs, triés par nom (gestion par un administrateur). */
+    fun allHikers(): List<Hiker> = hikers.findAll().sortedBy { it.profile.name }
+
     /** Code valide et inutilisé, profil complet et décharge valide; le code est consommé. */
     fun registerHiker(invitationCode: String, email: String, profile: HikerProfile, waiver: Waiver): HikerId {
         val code = invitationCodes.findByCode(invitationCode) ?: throw DomainException("Code d’invitation invalide")

@@ -7,6 +7,7 @@ interface HikerFactory {
 interface HikerRepository {
     fun save(hiker: Hiker)
     fun findById(id: HikerId): Hiker?
+    fun findAll(): List<Hiker>
 }
 
 interface InvitationCodeRepository {

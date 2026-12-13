@@ -42,6 +42,9 @@ class RegistrationFacade(
     fun roster(hikeId: HikeId): HikeRoster =
         rosters.findByHikeId(hikeId) ?: throw DomainException("Aucune liste de participants : ${hikeId.value}")
 
+    /** Liste des participants, ou null si la randonnée n’en a pas encore. */
+    fun findRoster(hikeId: HikeId): HikeRoster? = rosters.findByHikeId(hikeId)
+
     fun rosterOf(registrationId: RegistrationId): HikeRoster =
         rosters.findByRegistrationId(registrationId)
             ?: throw DomainException("Inscription inconnue : ${registrationId.value}")

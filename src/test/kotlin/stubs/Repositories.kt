@@ -29,6 +29,7 @@ class InMemoryHikerRepository : HikerRepository {
     private val hikers = linkedMapOf<HikerId, Hiker>()
     override fun save(hiker: Hiker) { hikers[hiker.id] = hiker }
     override fun findById(id: HikerId) = hikers[id]
+    override fun findAll() = hikers.values.toList()
 }
 
 class InMemoryInvitationCodeRepository : InvitationCodeRepository {

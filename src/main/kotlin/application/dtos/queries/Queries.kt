@@ -69,3 +69,5 @@ data class CreateHikeQuery(
 )
 
 data class CancelHikeQuery(val hikeId: UUID, val reason: String)
+
+data class GenerateTrailUsageReportQuery(val trailId: String, val from: LocalDate, val to: LocalDate)

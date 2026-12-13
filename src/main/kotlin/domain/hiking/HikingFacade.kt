@@ -28,6 +28,25 @@ class HikingFacade(
         return hikes.findAll().filter { it.isRegistrationOpen(now) }
     }
 
+    /** Toutes les randonnées, quel que soit leur statut, triées par date de début. */
+    fun allHikes(): List<Hike> = hikes.findAll().sortedBy { it.details.startsAt }
+
+    /** Randonnées ouvertes ou complètes dont la date limite d’inscription est atteinte (Fermer une randonnée). */
+    fun dueForClosing(): List<Hike> {
+        val now = now()
+        return hikes.findAll().filter {
+            (it.status == HikeStatus.OPEN || it.status == HikeStatus.FULL) && !now.isBefore(it.details.registrationDeadline)
+        }
+    }
+
+    /** Randonnées non annulées qui commencent dans les prochaines 24 heures (Envoyer un rappel). */
+    fun dueForReminder(): List<Hike> {
+        val now = now()
+        return hikes.findAll().filter {
+            it.status != HikeStatus.CANCELLED && !it.hasStarted(now) && !it.details.startsAt.isAfter(now.plus(REMINDER_LEAD))
+        }
+    }
+
     /** Randonnée qui accepte encore les inscriptions et les annulations individuelles. */
     fun openForRegistration(id: HikeId): Hike =
         hike(id).takeIf { it.isRegistrationOpen(now()) }
@@ -92,5 +111,6 @@ class HikingFacade(
 
     private companion object {
         val MAX_DEADLINE_LEAD: Duration = Duration.ofDays(14)
+        val REMINDER_LEAD: Duration = Duration.ofHours(24)
     }
 }
