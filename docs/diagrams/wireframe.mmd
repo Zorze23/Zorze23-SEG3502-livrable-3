@@ -22,24 +22,23 @@ config:
 ---
 block-beta
   columns 3
-  nav["app-root · barre de navigation : CAR-HMS · Randonnées · Mes inscriptions · Mon profil · Créer · Gérer · nom du membre · [ Se déconnecter ]"]:3
-  title["app-hike-list · page « / » · titre « Randonnées ouvertes »"]:3
+  nav["app-root · barre de navigation<br/>CAR-HMS · Randonnées · Mes inscriptions · Mon profil · Créer · Gérer<br/>nom du membre · [ Se déconnecter ]"]:3
   block:filtre:3
     columns 4
-    f1["app-hike-filter<br/>Nom du sentier ▢"] f2["Date ▢"] f3["Difficulté ▾"] f4["[ Rechercher ]<br/>@Output filterChanged"]
+    f1["app-hike-list · « Randonnées ouvertes »<br/>app-hike-filter<br/>Nom du sentier ▢"] f2["<br/><br/>Date ▢"] f3["<br/><br/>Difficulté ▾"] f4["<br/>@Output filterChanged<br/>[ Rechercher ]"]
   end
-  msg["zone de messages : « Inscription confirmée… » (vert) · refus du domaine (rouge)"]:3
-  c1["app-hike-card<br/>Titre · badge Modéré<br/>sentier · point de départ<br/>date · durée · date limite<br/>organisateur · places : 4<br/>« Correspond à votre niveau »<br/>[ S'inscrire ]"]
-  c2["app-hike-card<br/>Titre · badge Facile<br/>sentier · point de départ<br/>date · durée · date limite<br/>organisateur · complet<br/><br/>[ Rejoindre la liste d'attente ]"]
-  c3["app-hike-card<br/>Titre · badge Difficile<br/>sentier · point de départ<br/>date · durée · date limite<br/>organisateur · places : 6<br/>« Au-delà de votre niveau »<br/>[ S'inscrire ] désactivé"]
-  legend["Chaque carte : @Input hike · @Input canSignUp · @Output signUp. Autres pages routées : Login, Register, Profile, MyRegistrations, CreateHike, ManageHikes, AdminHikers, TrailReport, AdminTools."]:3
+  msg["zone de messages<br/>« Inscription confirmée… » en vert<br/>refus du domaine en rouge"]:3
+  c1["app-hike-card · Titre · Modéré<br/>sentier · départ · date · durée<br/>organisateur · places : 4 · « votre niveau »<br/>[ S'inscrire ]"]
+  c2["app-hike-card · Titre · Facile<br/>sentier · départ · date · durée<br/>organisateur · complet<br/>[ Rejoindre la liste d'attente ]"]
+  c3["app-hike-card · Titre · Difficile<br/>sentier · départ · date · durée<br/>« au-delà de votre niveau »<br/>[ S'inscrire ] désactivé"]
+  legend["Chaque carte : @Input hike · @Input canSignUp · @Output signUp<br/>Autres pages routées : Login · Register · Profile · MyRegistrations · CreateHike<br/>ManageHikes · AdminHikers · TrailReport · AdminTools"]:3
   classDef bar fill:#2F5D3A,stroke:#2F5D3A,color:#FBF7EE
   classDef screen fill:#FFFDF7,stroke:#5B4636,color:#2B2622
   classDef ok fill:#E4EEDC,stroke:#2F5D3A,color:#1F3A26
   classDef field fill:#FFFFFF,stroke:#7A5230,color:#4A3523
   classDef note fill:#FFF4C9,stroke:#B08A1E,color:#5A4508
   class nav bar
-  class title,c1,c2,c3 screen
+  class c1,c2,c3 screen
   class msg ok
   class f1,f2,f3,f4 field
   class legend note
