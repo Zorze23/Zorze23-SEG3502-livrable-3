@@ -3,7 +3,8 @@ FROM eclipse-temurin:21-jdk AS build
 WORKDIR /workspace
 COPY gradlew settings.gradle.kts build.gradle.kts ./
 COPY gradle gradle
-RUN chmod +x gradlew && ./gradlew --no-daemon dependencies > /dev/null
+# Téléchargement des dépendances (trois essais si Maven Central limite le débit).
+RUN chmod +x gradlew && for i in 1 2 3; do ./gradlew --no-daemon dependencies > /dev/null && break || sleep 20; done
 COPY src src
 RUN ./gradlew --no-daemon bootJar -x test
 
