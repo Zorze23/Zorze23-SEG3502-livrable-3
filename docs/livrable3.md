@@ -76,7 +76,9 @@ On n'a modifié aucun fichier `.feature`, aucun DTO de requête des livrables 1 
 
 ### 4.1 Architecture propre
 
-![Architecture propre de CAR-HMS](images/architecture.png)
+Toutes les figures de ce rapport (architecture, déploiement, maquette filaire et storyboards) sont écrites en Mermaid. Leurs sources sont dans [`docs/diagrams`](diagrams/), et le workflow `diagrammes.yml` les rend en images.
+
+![Architecture propre de CAR-HMS](images/mermaid-architecture.png)
 
 La structure du code suit la conception en couches des livrables précédents :
 
@@ -134,22 +136,7 @@ Style choisi : une application monopage (client riche) Angular, qui appelle une 
 - Côté serveur, Tomcat traite chaque requête dans son propre fil, à l'intérieur d'une transaction. Le planificateur s'exécute dans un fil séparé (`@Scheduled`) et passe par les mêmes cas d'utilisation. Le verrouillage optimiste règle les conflits entre ces fils.
 - nginx sert les fichiers de l'application et relaie `/api` au backend. Le frontend et l'API ont ainsi la même origine : pas de CORS, et le témoin de session `SameSite=Strict` n'est jamais envoyé par un autre site. C'est pourquoi on a désactivé le jeton CSRF de Spring pour cette API JSON.
 
-![Diagramme de déploiement](images/deploiement.png)
-
-```mermaid
-flowchart LR
-    U["Navigateur<br/>(application Angular)"] -- "HTTP :4200" --> F
-    subgraph Hote["Hôte Docker : docker compose up"]
-        F["frontend<br/>nginx:1.27-alpine<br/>fichiers statiques + mandataire /api"]
-        B["backend<br/>eclipse-temurin:21-jre<br/>Spring Boot, port 8080"]
-        D[("db<br/>postgres:17-alpine<br/>volume db-data")]
-        M["mail<br/>axllent/mailpit<br/>SMTP 1025, Web 8025"]
-        F -- "HTTP /api (réseau web)" --> B
-        B -- "JDBC (réseau data)" --> D
-        B -- "SMTP (réseau data)" --> M
-    end
-    B -. "HTTPS, délai 3 s" .-> W["Open-Meteo<br/>(Internet)"]
-```
+![Diagramme de déploiement](images/mermaid-deploiement.png)
 
 | Conteneur | Image | Rôle | Ports publiés |
 |---|---|---|---|
@@ -164,7 +151,7 @@ flowchart LR
 
 L'écran principal est celui de Parcourir les randonnées. Il est public et sert aussi de point d'entrée pour s'inscrire. La maquette montre la disposition et les composants Angular. Comme au laboratoire 3, les composants enfants communiquent par `@Input` et `@Output`. Les formulaires sont pilotés par les gabarits (`ngModel`), et l'état chargé du serveur est gardé dans des signaux.
 
-![Maquette filaire](images/wireframe.png)
+![Maquette filaire](images/mermaid-wireframe.png)
 
 La barre de navigation change selon le rôle :
 
@@ -177,19 +164,19 @@ La barre de navigation change selon le rôle :
 
 **Se connecter.** Un lien de connexion est toujours visible. Après la connexion, l'utilisateur revient à la page qu'il demandait (paramètre `retour`, posé par `roleGuard`).
 
-![Storyboard Se connecter](images/storyboard-connexion.png)
+![Storyboard Se connecter](images/mermaid-storyboard-connexion.png)
 
 **Se déconnecter.** La déconnexion invalide la session sur le serveur. Le retour à la page de connexion confirme qu'elle a réussi.
 
-![Storyboard Se déconnecter](images/storyboard-deconnexion.png)
+![Storyboard Se déconnecter](images/mermaid-storyboard-deconnexion.png)
 
 **Créer une randonnée.** Le formulaire ne propose que des sentiers de la CCN où la randonnée est permise, avec leur saison et leur difficulté. Les règles (certification, saison, date limite) restent vérifiées par le domaine, dont le message s'affiche tel quel.
 
-![Storyboard Créer une randonnée](images/storyboard-creer-randonnee.png)
+![Storyboard Créer une randonnée](images/mermaid-storyboard-creer-randonnee.png)
 
 **S'inscrire à une randonnée.** Les randonnées du niveau du membre sont mises en évidence, et le bouton est désactivé au-delà de son niveau. Quand la randonnée est complète, le bouton devient « Rejoindre la liste d'attente ».
 
-![Storyboard S'inscrire à une randonnée](images/storyboard-inscription.png)
+![Storyboard S'inscrire à une randonnée](images/mermaid-storyboard-inscription.png)
 
 ## 6. Déclaration relative à l'IA générative
 
@@ -198,7 +185,7 @@ Suivant les lignes directrices de llm-guidelines.org [7], on déclare l'utilisat
 | Élément | Détail |
 |---|---|
 | Outil | Claude (Anthropic), modèle Claude Opus 5.5, dans l'application claude.ai en mode agent (avec accès à un terminal, à GitHub et au navigateur), le 13 décembre 2026. |
-| Parties concernées | Code de l'infrastructure (`src/main/kotlin/infrastructure`), consultations ajoutées à la couche application (section 3.1), frontend Angular (`frontend/`), `Dockerfile`, `docker-compose.yml`, `README.md`, workflow `ci.yml` et `scripts/smoke-test.sh`, catalogue `ncc-trails.csv`, maquette, storyboards et diagrammes (`docs/images`), première version de ce rapport. |
+| Parties concernées | Code de l'infrastructure (`src/main/kotlin/infrastructure`), consultations ajoutées à la couche application (section 3.1), frontend Angular (`frontend/`), `Dockerfile`, `docker-compose.yml`, `README.md`, workflow `ci.yml` et `scripts/smoke-test.sh`, catalogue `ncc-trails.csv`, sources Mermaid de la maquette, des storyboards et des diagrammes (`docs/diagrams`), première version de ce rapport. |
 | Tâches | L'outil a lu l'énoncé, les exigences et le code des livrables 1 et 2, proposé l'architecture de l'infrastructure, écrit le code et les tests, généré les figures et rédigé le rapport. Le domaine et les contrats du livrable 2 ont été repris sans changement de règle. |
 | Vérification | L'intégration continue (GitHub Actions) exécute à chaque poussée : les 18 scénarios des contrats (`./gradlew test`); la compilation du backend et de l'interface (`ng build`); `docker compose up` avec le service météo injoignable, suivi d'un test de bout en bout qui passe par l'API tous les cas d'utilisation, les refus d'accès, la liste d'attente, le planificateur et le rappel sans avertissement météo. _[À compléter par l'équipe : relecture du code et du rapport, essais manuels dans le navigateur, corrections faites.]_ |
 
@@ -232,4 +219,4 @@ Plan suggéré pour la vidéo :
 10. Open-Meteo, Weather Forecast API, <https://open-meteo.com/en/docs>.
 11. Docker, documentation de Docker Compose, <https://docs.docker.com/compose/>.
 12. Mailpit, <https://mailpit.axllent.org/>.
-13. Mermaid, documentation, <https://mermaid.js.org/>.
+13. Mermaid, documentation et `@mermaid-js/mermaid-cli`, <https://mermaid.js.org/>.
